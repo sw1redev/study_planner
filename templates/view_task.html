@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+<p><strong>Предмет:</strong> {{ task.subject or '—' }}</p>
+<p><strong>Опис:</strong><br>{{ task.description or '—' }}</p>
+<p><strong>Термін:</strong> {{ task.due_date or '—' }}</p>
+<p><strong>Пріоритет:</strong> {{ 'High' if task.priority==1 else ('Medium' if task.priority==2 else 'Low') }}</p>
+<p><strong>Статус:</strong> {{ 'Виконано' if task.completed else 'Невиконано' }}</p>
+
+<a class="btn" href="{{ url_for('task_edit', task_id=task.id) }}">Редагувати</a>
+<form method="post" action="{{ url_for('task_delete', task_id=task.id) }}" onsubmit="return confirm('Видалити?');" style="display:inline;">
+  <button type="submit" class="btn danger">Видалити</button>
+</form>
+<a href="{{ url_for('index') }}">Назад</a>
+{% endblock %}

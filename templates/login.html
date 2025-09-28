@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Увійти</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <label>Username</label>
+  {{ form.username() }}
+  <label>Password</label>
+  {{ form.password() }}
+  {{ form.submit(class_="btn") }}
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Study Planner{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1><a href="{{ url_for('index') }}">Study Planner</a></h1>
+    <nav>
+      {% if current_user.is_authenticated %}
+        <span>Привіт, {{ current_user.username }}!</span>
+        <a href="{{ url_for('task_new') }}">Нове завдання</a>
+        <a href="{{ url_for('logout') }}">Вихід</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Увійти</a>
+        <a href="{{ url_for('register') }}">Реєстрація</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>

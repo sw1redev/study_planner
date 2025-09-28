@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ action }} завдання</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+
+    <label>Title</label>
+    {{ form.title() }}
+
+    <label>Subject</label>
+    {{ form.subject() }}
+
+    <label>Description</label>
+    {{ form.description(rows=4) }}
+
+    <label>Due date (YYYY-MM-DD)</label>
+    {{ form.due_date() }}
+
+    <label>Priority</label>
+    {{ form.priority() }}
+
+    <label>Completed</label>
+    {{ form.completed() }}
+
+    <div>
+      {{ form.submit(class_="btn") }}
+      <a href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Мої завдання{% endblock %}
+{% block content %}
+<h2>Мої завдання</h2>
+
+<form class="search" method="get" action="{{ url_for('index') }}">
+  <input type="text" name="q" placeholder="Пошук..." value="{{ q }}">
+  <input type="text" name="subject" placeholder="Предмет..." value="{{ subject }}">
+  <select name="status">
+    <option value="all" {% if filter_status=='all' %}selected{% endif %}>Всі</option>
+    <option value="pending" {% if filter_status=='pending' %}selected{% endif %}>Невиконані</option>
+    <option value="done" {% if filter_status=='done' %}selected{% endif %}>Виконані</option>
+  </select>
+  <button type="submit">Фільтрувати</button>
+</form>
+
+{% if tasks %}
+  <ul class="task-list">
+  {% for t in tasks %}
+    <li class="task {% if t.completed %}done{% endif %}">
+      <div class="task-left">
+        <form method="post" action="{{ url_for('task_toggle', task_id=t.id) }}">
+          <button type="submit" class="check">{% if t.completed %}☑{% else %}☐{% endif %}</button>
+        </form>
+      </div>
+      <div class="task-main">
+        <a href="{{ url_for('task_view', task_id=t.id) }}"><strong>{{ t.title }}</strong></a>
+        <div class="meta">
+          {% if t.subject %}<span>{{ t.subject }}</span>{% endif %}
+          {% if t.due_date %}<span>— термін: {{ t.due_date.strftime('%Y-%m-%d') }}</span>{% endif %}
+          <span>Пріоритет: {{ 'High' if t.priority==1 else ('Medium' if t.priority==2 else 'Low') }}</span>
+        </div>
+      </div>
+      <div class="task-right">
+        <a class="btn" href="{{ url_for('task_edit', task_id=t.id) }}">Edit</a>
+        <form class="inline" method="post" action="{{ url_for('task_delete', task_id=t.id) }}" onsubmit="return confirm('Видалити?');">
+          <button type="submit" class="btn danger">Delete</button>
+        </form>
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>Завдань немає — створи перше!</p>
+{% endif %}
+{% endblock %}
